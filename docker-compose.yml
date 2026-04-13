@@ -1,0 +1,188 @@
+version: '3.8'
+
+networks:
+  recetas-net:
+    driver: bridge
+
+services:
+
+  oracle:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: recetas-oracle
+    networks:
+      - recetas-net
+    environment:
+      ORACLE_PASSWORD: Oracle2024!
+    ports:
+      - "1522:1521"
+    volumes:
+      - recetas-s5-oracle-data:/opt/oracle/oradata
+      - ./scripts-oracle:/container-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 30s
+      timeout: 15s
+      retries: 20
+      start_period: 180s
+    restart: unless-stopped
+
+  ms-auth:
+    build:
+      context: ./ms-auth
+      dockerfile: Dockerfile
+    container_name: recetas-ms-auth
+    networks:
+      - recetas-net
+    ports:
+      - "8081:8081"
+    environment:
+      SERVER_PORT: 8081
+      SPRING_DATASOURCE_URL: jdbc:oracle:thin:@oracle:1521/XEPDB1
+      SPRING_DATASOURCE_USERNAME: RECETAS_AUTH
+      SPRING_DATASOURCE_PASSWORD: Auth2024!
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: oracle.jdbc.OracleDriver
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.OracleDialect
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "false"
+      JWT_SECRET: clave-super-secreta-recetas-duoc-isy2202-2024-seguridad
+      JWT_EXPIRATION: 86400000
+      APP_CORS_ALLOWED_ORIGINS: http://localhost:3000,http://localhost
+    depends_on:
+      oracle:
+        condition: service_healthy
+    restart: on-failure
+
+  ms-recetas:
+    build:
+      context: ./ms-recetas
+      dockerfile: Dockerfile
+    container_name: recetas-ms-recetas
+    networks:
+      - recetas-net
+    ports:
+      - "8082:8082"
+    environment:
+      SERVER_PORT: 8082
+      SPRING_DATASOURCE_URL: jdbc:oracle:thin:@oracle:1521/XEPDB1
+      SPRING_DATASOURCE_USERNAME: RECETAS_APP
+      SPRING_DATASOURCE_PASSWORD: RecetasApp2024!
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: oracle.jdbc.OracleDriver
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.OracleDialect
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "false"
+      JWT_SECRET: clave-super-secreta-recetas-duoc-isy2202-2024-seguridad
+      JWT_EXPIRATION: 86400000
+      APP_CORS_ALLOWED_ORIGINS: http://localhost:3000,http://localhost
+    depends_on:
+      oracle:
+        condition: service_healthy
+    restart: on-failure
+
+  ms-media:
+    build:
+      context: ./ms-media
+      dockerfile: Dockerfile
+    container_name: recetas-ms-media
+    networks:
+      - recetas-net
+    ports:
+      - "8083:8083"
+    environment:
+      SERVER_PORT: 8083
+      SPRING_DATASOURCE_URL: jdbc:oracle:thin:@oracle:1521/XEPDB1
+      SPRING_DATASOURCE_USERNAME: RECETAS_MEDIA
+      SPRING_DATASOURCE_PASSWORD: Media2024!
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: oracle.jdbc.OracleDriver
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.OracleDialect
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "false"
+      JWT_SECRET: clave-super-secreta-recetas-duoc-isy2202-2024-seguridad
+      JWT_EXPIRATION: 86400000
+      APP_CORS_ALLOWED_ORIGINS: http://localhost:3000,http://localhost
+      APP_UPLOAD_DIR: /app/uploads
+      APP_UPLOAD_ALLOWED_TYPES: image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm
+      SPRING_SERVLET_MULTIPART_ENABLED: "true"
+      SPRING_SERVLET_MULTIPART_MAX_FILE_SIZE: 50MB
+      SPRING_SERVLET_MULTIPART_MAX_REQUEST_SIZE: 55MB
+    volumes:
+      - media-uploads:/app/uploads
+    depends_on:
+      oracle:
+        condition: service_healthy
+    restart: on-failure
+
+  ms-social:
+    build:
+      context: ./ms-social
+      dockerfile: Dockerfile
+    container_name: recetas-ms-social
+    networks:
+      - recetas-net
+    ports:
+      - "8084:8084"
+    environment:
+      SERVER_PORT: 8084
+      SPRING_DATASOURCE_URL: jdbc:oracle:thin:@oracle:1521/XEPDB1
+      SPRING_DATASOURCE_USERNAME: RECETAS_SOCIAL
+      SPRING_DATASOURCE_PASSWORD: Social2024!
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: oracle.jdbc.OracleDriver
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.OracleDialect
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "false"
+      JWT_SECRET: clave-super-secreta-recetas-duoc-isy2202-2024-seguridad
+      JWT_EXPIRATION: 86400000
+      APP_CORS_ALLOWED_ORIGINS: http://localhost:3000,http://localhost
+      APP_BASE_URL: http://localhost:3000
+    depends_on:
+      oracle:
+        condition: service_healthy
+    restart: on-failure
+
+  ms-comentarios:
+    build:
+      context: ./ms-comentarios
+      dockerfile: Dockerfile
+    container_name: recetas-ms-comentarios
+    networks:
+      - recetas-net
+    ports:
+      - "8085:8085"
+    environment:
+      SERVER_PORT: 8085
+      SPRING_DATASOURCE_URL: jdbc:oracle:thin:@oracle:1521/XEPDB1
+      SPRING_DATASOURCE_USERNAME: RECETAS_CMTS
+      SPRING_DATASOURCE_PASSWORD: Cmts2024!
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: oracle.jdbc.OracleDriver
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.OracleDialect
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "false"
+      JWT_SECRET: clave-super-secreta-recetas-duoc-isy2202-2024-seguridad
+      JWT_EXPIRATION: 86400000
+      APP_CORS_ALLOWED_ORIGINS: http://localhost:3000,http://localhost
+    depends_on:
+      oracle:
+        condition: service_healthy
+    restart: on-failure
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: recetas-frontend
+    networks:
+      - recetas-net
+    ports:
+      - "3000:80"
+    depends_on:
+      - ms-auth
+      - ms-recetas
+      - ms-media
+      - ms-social
+      - ms-comentarios
+    restart: unless-stopped
+
+volumes:
+  recetas-s5-oracle-data:
+    driver: local
+  media-uploads:
+    driver: local

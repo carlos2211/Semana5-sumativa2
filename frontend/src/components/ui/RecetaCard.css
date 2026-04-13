@@ -1,0 +1,113 @@
+.receta-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition: box-shadow var(--transition), transform var(--transition);
+  color: inherit;
+}
+.receta-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-5px);
+}
+
+/* ── Imagen ──────────────────────────────────────────── */
+.receta-card-img {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-bg-alt);
+}
+.receta-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.receta-card:hover .receta-card-img img {
+  transform: scale(1.06);
+}
+
+/* Badges sobre la imagen */
+.dificultad-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+.dificultad-facil   { background: rgba(39,174,96,.85);  color: #fff; }
+.dificultad-media   { background: rgba(230,126,34,.85); color: #fff; }
+.dificultad-dificil { background: rgba(192,57,43,.85);  color: #fff; }
+
+.popular-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(232,160,32,.9);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+
+/* ── Cuerpo ──────────────────────────────────────────── */
+.receta-card-body {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.receta-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.receta-tiempo {
+  font-size: 0.8rem;
+  color: var(--color-ink-3);
+  font-weight: 500;
+}
+
+.receta-card-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.3;
+}
+
+.receta-card-desc {
+  font-size: 0.85rem;
+  color: var(--color-ink-3);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.receta-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.3rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--color-border);
+}
+.promedio-txt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-ink-2);
+  margin-left: 4px;
+}
+.receta-pais {
+  font-size: 0.8rem;
+  color: var(--color-ink-3);
+}

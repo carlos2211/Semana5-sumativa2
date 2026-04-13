@@ -1,0 +1,12 @@
+com\duoc\recetas\auth\security\UserDetailsServiceImpl.class
+com\duoc\recetas\auth\service\AuthService.class
+com\duoc\recetas\auth\controller\AuthController.class
+com\duoc\recetas\auth\config\SecurityConfig.class
+com\duoc\recetas\auth\repository\UsuarioRepository.class
+com\duoc\recetas\auth\MsAuthApplication.class
+com\duoc\recetas\auth\config\DataInitializer.class
+com\duoc\recetas\auth\security\JwtUtil.class
+com\duoc\recetas\auth\config\CorsConfig.class
+com\duoc\recetas\auth\dto\LoginRequest.class
+com\duoc\recetas\auth\dto\LoginResponse.class
+com\duoc\recetas\auth\model\Usuario.class

@@ -1,0 +1,27 @@
+.star-rating { display: flex; align-items: center; gap: 2px; }
+
+.star-icon, .star-btn {
+  color: var(--color-border-2);
+  transition: color var(--transition), transform var(--transition);
+  line-height: 1;
+  background: none;
+  border: none;
+  padding: 2px;
+}
+.star-icon.filled, .star-btn.filled { color: var(--color-star); }
+
+/* Tamaños */
+.size-sm .star-icon, .size-sm .star-btn { font-size: 1rem; }
+.size-md .star-icon, .size-md .star-btn { font-size: 1.4rem; }
+.size-lg .star-icon, .size-lg .star-btn { font-size: 1.8rem; }
+
+/* Interactivo */
+.interactive .star-btn { cursor: pointer; }
+.interactive .star-btn:hover { transform: scale(1.2); }
+
+.star-label {
+  margin-left: 8px;
+  font-size: 0.85rem;
+  color: var(--color-ink-3);
+  min-width: 80px;
+}

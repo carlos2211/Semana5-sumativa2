@@ -1,0 +1,172 @@
+/* ── Hero ─────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 0 3rem;
+  background: linear-gradient(135deg, #fdf6ee 0%, #f5ebe0 100%);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero-bg { position: absolute; inset: 0; pointer-events: none; }
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+}
+.hero-blob-1 {
+  width: 400px; height: 400px;
+  background: var(--color-primary-lt);
+  top: -100px; right: -80px;
+}
+.hero-blob-2 {
+  width: 300px; height: 300px;
+  background: var(--color-accent-lt);
+  bottom: -80px; left: 10%;
+}
+
+.hero-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  color: var(--color-ink);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--color-primary);
+}
+.hero-subtitle {
+  font-size: 1rem;
+  color: var(--color-ink-2);
+  line-height: 1.65;
+  margin-bottom: 1.8rem;
+  max-width: 430px;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* Tarjeta decorativa del hero */
+.hero-card-deco {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  aspect-ratio: 4/5;
+  max-height: 440px;
+}
+.hero-deco-img { width: 100%; height: 100%; }
+.hero-deco-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.hero-deco-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  background: rgba(250,247,242,.92);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.6rem;
+  box-shadow: var(--shadow-md);
+}
+.hero-deco-badge div { display: flex; flex-direction: column; }
+.hero-deco-badge strong { font-size: 0.95rem; color: var(--color-ink); }
+.hero-deco-badge small { font-size: 0.78rem; color: var(--color-ink-3); }
+
+/* ── Barra de categorías ─────────────────────────────────── */
+.categorias-bar {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.75rem 0;
+}
+.categorias-scroll {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.categorias-scroll::-webkit-scrollbar { display: none; }
+
+.categoria-chip {
+  flex-shrink: 0;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: var(--color-bg-alt);
+  color: var(--color-ink-2);
+  border: 1px solid var(--color-border);
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.categoria-chip:hover {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+/* ── Secciones del home ──────────────────────────────────── */
+.home-main { padding: 3rem 0 4rem; display: flex; flex-direction: column; gap: 3.5rem; }
+
+.home-section {}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.ver-todas-link {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  transition: opacity var(--transition);
+}
+.ver-todas-link:hover { opacity: 0.7; }
+
+/* ── Grid de recetas ─────────────────────────────────────── */
+.recetas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.empty-msg {
+  color: var(--color-ink-3);
+  font-style: italic;
+  padding: 2rem 0;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-card-deco { display: none; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 2.5rem 0 2rem; }
+  .hero-actions { flex-direction: column; }
+  .recetas-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+}
